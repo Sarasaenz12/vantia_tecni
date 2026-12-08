@@ -1,0 +1,18 @@
+VANTIA 2027 | CATÁLOGO PARA TÉCNICOS DENTALES Y SERVICIOS ESPECIALIZADOS
+
+CONTENIDO
+- index.html: menú con buscador y categorías
+- productos/: 53 fichas comerciales HTML independientes
+- imagenes/: imágenes asignadas a los productos en el catálogo
+- estilos.css: diseño responsivo
+
+USO
+1. Descomprime el ZIP y abre index.html para verlo en tu equipo.
+2. Para publicar en Linktree, sube la carpeta completa a un alojamiento web estático (por ejemplo, Netlify Drop o Cloudflare Pages).
+3. Copia la URL pública del menú y pégala en Linktree. No basta con subir el ZIP directamente a Linktree.
+4. Cada ficha tiene su propia URL para compartir individualmente.
+5. Los precios y descripciones proceden del catálogo elaborado anteriormente y del Excel aprobado el 24 de noviembre de 2026.
+6. Las imágenes son ilustrativas; no se deben presentar como fotografías clínicas comprobadas.
+
+Las fichas cuyo nombre incluye * presentan al pie la nota literal:
+* Base hace referencia a restauración sin acabado, sin terminación

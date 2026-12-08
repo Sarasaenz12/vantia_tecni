@@ -2,7 +2,7 @@ VANTIA 2027 | CATÁLOGO PARA TÉCNICOS DENTALES Y SERVICIOS ESPECIALIZADOS
 
 CONTENIDO
 - index.html: menú con buscador y categorías
-- productos/: 53 fichas comerciales HTML independientes
+- productos/: 54 fichas comerciales HTML independientes
 - imagenes/: imágenes asignadas a los productos en el catálogo
 - estilos.css: diseño responsivo
 

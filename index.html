@@ -901,9 +901,6 @@ p{color:#e6e6ea}
           <p id="m-desc"></p>
           <ul class="facts" id="m-facts"></ul>
           <p class="smallnote" id="m-note"></p>
-          <div class="actions">
-            <button class="btn alt" id="m-back" type="button">Ver otros productos</button>
-          </div>
         </div>
       </section>
       <p class="footer" id="m-foot"></p>
@@ -1018,7 +1015,6 @@ p{color:#e6e6ea}
       if (a) { e.preventDefault(); abrirFicha(a.dataset.ficha); }
     });
     $('#m-close').addEventListener('click', cerrarFicha);
-    $('#m-back').addEventListener('click', cerrarFicha);
     modal.addEventListener('click', e => { if (e.target === modal) cerrarFicha(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
     if (location.hash.startsWith('#ficha-')) abrirFicha(location.hash.slice(7));

@@ -58,6 +58,7 @@ p{color:#e6e6ea}
 .card{flex:0 0 calc((100% - 36px) / 3);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;transition:border-color .25s,box-shadow .25s}
 .card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
 .card:hover:after{opacity:1}
+.card{cursor:pointer}
 .card img{display:block;width:100%;height:175px;object-fit:contain;background:#0c0c10}
 .ct{padding:16px 16px 18px}
 .ct .eyebrow{font-size:10px}
@@ -901,7 +902,6 @@ p{color:#e6e6ea}
           <ul class="facts" id="m-facts"></ul>
           <p class="smallnote" id="m-note"></p>
           <div class="actions">
-            <button class="btn" id="m-copy" type="button">Copiar referencia</button>
             <button class="btn alt" id="m-back" type="button">Ver otros productos</button>
           </div>
         </div>
@@ -1003,7 +1003,6 @@ p{color:#e6e6ea}
       f.facts.forEach(t => { const li = document.createElement('li'); li.textContent = t; $('#m-facts').appendChild(li); });
       $('#m-note').textContent = f.note; $('#m-note').style.display = f.note ? '' : 'none';
       $('#m-foot').textContent = f.foot;
-      $('#m-copy').textContent = 'Copiar referencia';
       copiaTxt = f.copy;
       modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false');
       modal.scrollTop = 0; document.body.style.overflow = 'hidden';
@@ -1014,18 +1013,14 @@ p{color:#e6e6ea}
       if (location.hash.startsWith('#ficha-')) history.replaceState(null, '', location.pathname + location.search);
     }
     document.addEventListener('click', e => {
-      const a = e.target.closest('[data-ficha]');
+      // toda la tarjeta abre la ficha: imagen, título, precio o cualquier parte del recuadro
+      const a = e.target.closest('[data-ficha]') || (e.target.closest('.card') || { querySelector: () => null }).querySelector('[data-ficha]');
       if (a) { e.preventDefault(); abrirFicha(a.dataset.ficha); }
     });
     $('#m-close').addEventListener('click', cerrarFicha);
     $('#m-back').addEventListener('click', cerrarFicha);
     modal.addEventListener('click', e => { if (e.target === modal) cerrarFicha(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarFicha(); });
-    $('#m-copy').addEventListener('click', () => {
-      const ok = () => { $('#m-copy').textContent = 'Referencia copiada'; };
-      if (navigator.clipboard) navigator.clipboard.writeText(copiaTxt).then(ok).catch(() => prompt('Copia la referencia', copiaTxt));
-      else prompt('Copia la referencia', copiaTxt);
-    });
     if (location.hash.startsWith('#ficha-')) abrirFicha(location.hash.slice(7));
   </script>
   <a class="order-fab" href="https://forms.gle/grM5d5vEzoJ5XgHm9" target="_blank" rel="noopener" aria-label="Si quieres ordenar, hazlo aquí (abre el formulario)"><span class="msg">¿Quieres ordenar? Hazlo aquí</span><span class="hand" aria-hidden="true">👆</span></a>

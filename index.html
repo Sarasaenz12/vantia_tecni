@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="theme-color" content="#08080A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="imagenes/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="VANTIA Técnicos">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap">
@@ -1020,5 +1027,10 @@ p{color:#e6e6ea}
     if (location.hash.startsWith('#ficha-')) abrirFicha(location.hash.slice(7));
   </script>
   <a class="order-fab" href="https://forms.gle/grM5d5vEzoJ5XgHm9" target="_blank" rel="noopener" aria-label="Si quieres ordenar, hazlo aquí (abre el formulario)"><span class="msg">¿Quieres ordenar? Hazlo aquí</span><span class="hand" aria-hidden="true">👆</span></a>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
 </body>
 </html>
